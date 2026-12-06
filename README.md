@@ -48,7 +48,7 @@ a footer total; nothing under 13 px; see `src/tile.js`):
   EVSE has one (state "Limited by: Surplus energy", attributes `label`, `reason`, `detail`);
   otherwise the status line.
 - **Stop / Normal / Fast** as outlined pills, the active one filled.
-- **Footer**: today's kWh and cost, "added today".
+- **Footer**: "Added today" on the left, today's kWh and cost on the right.
 
 `show_battery: true` puts the house-battery bar in this card too.
 
