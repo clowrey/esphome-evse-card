@@ -36,19 +36,28 @@ status + buttons + horseshoe cards it replaces.
 
 ## The Bars card
 
-`custom:esphome-evse-bars-card` shows one EVSE as a compact tile, drawn like the phone layout of
-the Kulike Home page, with its text sizes (nothing under 13 px): a dot + title header with the
-charger's kW; a **Charger** row (vehicle state, a pill bar 0 to `power_max_kw` with moving chevrons
-while the car draws power); **Limited by** (what keeps the current from going higher, from
-`sensor.<prefix>_limit` when the EVSE has one: state "Limited by: Surplus energy", attributes `label`,
-`reason`, `detail`); **Added today** (cost and kWh); Stop / Normal / Fast; and the status line as
-the footer (green while charging, amber while paused). It takes the Simple card's options, plus
-`show_battery: true` to put the house-battery bar in this card too.
+`custom:esphome-evse-bars-card` shows one EVSE as a compact tile in the style of the Kulike Home
+page's phone layout (rows with a small drawing, name and note, pill bars with the value at the end,
+a footer total; nothing under 13 px; see `src/tile.js`):
 
-`custom:esphome-evse-battery-card` is that house-battery bar on its own, for once above several EVSE
-cards: centre-zero, ±`battery_max_kw`, red to the left while discharging, green to the right while
-charging. It reads `sensor.<prefix>_ha_battery_power`, or `entity:` (kW, positive = charging);
-`soc_entity:` puts the SOC in the header; `title:` and `subtitle:` name it.
+- **Car charger**: a small car (it glows and its bolt pulses while charging), the vehicle state and
+  mode, a bar of the offered amps (tick at the 6 A minimum; "Off" while stopped or paused) and a bar
+  of the charger's kW (moving chevrons while it charges). Amps come from
+  `number.<prefix>_current_setpoint`, or `input_number.<prefix>_offered_current`; `amps_max` (else the
+  EVSE's max current limit, else 32) sets the scale.
+- **Limited by**: what keeps the current from going higher, from `sensor.<prefix>_limit` when the
+  EVSE has one (state "Limited by: Surplus energy", attributes `label`, `reason`, `detail`);
+  otherwise the status line.
+- **Stop / Normal / Fast** as outlined pills, the active one filled.
+- **Footer**: today's kWh and cost, "added today".
+
+`show_battery: true` puts the house-battery bar in this card too.
+
+`custom:esphome-evse-battery-card` is the house battery drawn like a Home page battery row, for once
+above several EVSE cards: a small battery filled to the SOC, what it is doing, an SOC bar (with
+`soc_entity:`) and a centre-zero power bar (red to the left while discharging, green to the right
+while charging, ±`battery_max_kw`). It reads `sensor.<prefix>_ha_battery_power`, or `entity:` (kW,
+positive = charging); `title:` and `subtitle:` name it.
 
 ```yaml
 type: custom:esphome-evse-battery-card
