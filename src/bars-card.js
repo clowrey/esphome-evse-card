@@ -5,18 +5,16 @@ import { C, hbar, cbar, carIcon, batteryIcon, gaugeIcon, tileStyles } from "./ti
 
 // custom:esphome-evse-bars-card
 //   One EVSE as a compact tile in the style of the Kulike Home page's phone layout (see tile.js):
-//     Car charger row: an animated car, the vehicle state and mode, a bar of the offered amps (tick at
-//       the 6 A minimum) and a bar of the charger's kW (chevrons while it charges);
+//     Car charger row: an animated car, "Charging · Normal · 10 A" (vehicle state, mode, offered amps)
+//       and a bar of the charger's kW (chevrons while it charges);
 //     Limited by: what keeps the current from going higher, from sensor.<prefix>_limit (state
 //       "Limited by: Surplus energy", attributes label / reason / detail); without it, the status line;
 //     Stop / Normal / Fast as outlined pills;
 //     footer: today's kWh and cost on the left, "added today" on the right.
 //   Options: prefix, title (default "Car charger"), show_vehicle, show_buttons, power_max_kw (10),
-//   amps_max (the EVSE's max current limit, else 32), show_battery (false; the house battery bar in
+//   show_battery (false; the house battery bar in
 //   this card; with several EVSEs use custom:esphome-evse-battery-card once instead), battery_max_kw.
 //   Offered amps: number.<prefix>_current_setpoint (ESPHome EVSE) or input_number.<prefix>_offered_current.
-
-const FLOOR_A = 6;
 
 // Colour of the limit's reason: paused / offline amber, stopped / waiting muted, otherwise the charger colour.
 function limitColor(label) {
@@ -58,7 +56,6 @@ class EsphomeEvseBarsCard extends EsphomeEvseSimpleCard {
     // the amps the charger offers; "off" while stopped or paused (the EVSE is disabled then)
     const off = mode === 0 || /Paused|Stopped|offline/i.test(status);
     const amps = this.num(this._ampsKey());
-    const ampsMax = cfg.amps_max ?? this.num("number:max_current_limit") ?? 32;
 
     const kwh = this.numIn("daily_energy", "kWh");
     const cost = this.num("daily_cost");
@@ -71,17 +68,18 @@ class EsphomeEvseBarsCard extends EsphomeEvseSimpleCard {
     const limLabel = lim?.attributes.label ?? (limState?.includes(": ") ? limState.split(": ")[0] : "Status");
     const limReason = lim?.attributes.reason ?? (limState?.includes(": ") ? limState.split(": ").slice(1).join(": ") : limState ?? status);
     const limDetail = lim?.attributes.detail ?? "";
-    const note = [cfg.show_vehicle && cp ? cp.text : "", modeName && mode !== 0 ? modeName : mode === 0 ? "Stopped" : ""].filter(Boolean).join(" · ");
+    // "Charging · Normal · 10 A": vehicle state, mode, and the amps offered (left out while stopped or paused)
+    const note = [
+      cfg.show_vehicle && cp ? cp.text : "",
+      modeName && mode !== 0 ? modeName : mode === 0 ? "Stopped" : "",
+      !off && amps !== undefined ? `${fmt(this.hass, amps, 0)} A` : "",
+    ].filter(Boolean).join(" · ");
 
     return html`
       <ha-card>
         <div class="box">
           <div class="sec clickable" @click=${() => this.moreInfo("power")}>
             <div class="name">${carIcon(carState, C.ev)}<span>${cfg.title ?? "Car charger"}</span><span class="sub">${note}</span></div>
-            <div class="barrow" @click=${(e) => { e.stopPropagation(); this.moreInfo(this._ampsKey()); }}>
-              ${hbar(off ? undefined : amps, ampsMax, C.ev, { ticks: [FLOOR_A] })}
-              <span class="val num" style="color:${off ? C.muted : C.ev}">${off || amps === undefined ? "Off" : fmt(this.hass, amps, 0)}${off || amps === undefined ? "" : html`<span class="u"> A</span>`}</span>
-            </div>
             <div class="barrow">
               ${hbar(power, cfg.power_max_kw, C.ev, { cls: charging && power >= 0.05 ? "chev" : "" })}
               <span class="val num" style="color:${C.ev}">${hasPower ? fmt(this.hass, power, 1) : "–"}<span class="u"> kW</span></span>

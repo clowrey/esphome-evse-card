@@ -40,11 +40,10 @@ status + buttons + horseshoe cards it replaces.
 page's phone layout (rows with a small drawing, name and note, pill bars with the value at the end,
 a footer total; nothing under 13 px; see `src/tile.js`):
 
-- **Car charger**: a small car (it glows and its bolt pulses while charging), the vehicle state and
-  mode, a bar of the offered amps (tick at the 6 A minimum; "Off" while stopped or paused) and a bar
-  of the charger's kW (moving chevrons while it charges). Amps come from
-  `number.<prefix>_current_setpoint`, or `input_number.<prefix>_offered_current`; `amps_max` (else the
-  EVSE's max current limit, else 32) sets the scale.
+- **Car charger**: a small car (it glows and its bolt pulses while charging), "Charging · Normal ·
+  10 A" (vehicle state, mode, and the amps offered, from `number.<prefix>_current_setpoint` or
+  `input_number.<prefix>_offered_current`, left out while stopped or paused) and a bar of the
+  charger's kW (moving chevrons while it charges).
 - **Limited by**: what keeps the current from going higher, from `sensor.<prefix>_limit` when the
   EVSE has one (state "Limited by: Surplus energy", attributes `label`, `reason`, `detail`);
   otherwise the status line.
