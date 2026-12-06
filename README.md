@@ -34,6 +34,20 @@ prefix: evse_0
 It is drawn in SVG, so it needs no gauge card from HACS, and it is about the size of the stacked
 status + buttons + horseshoe cards it replaces.
 
+## The Bars card
+
+`custom:esphome-evse-bars-card` is the Simple card with linear bars in place of the horseshoe, so
+it is about half as tall and shows the same things: the status line, the vehicle chip, Stop /
+Normal / Fast (icon and label in one row), a **Charger** bar (0 to `power_max_kw`, the same green →
+amber → orange → red colours), a centre-zero **Net battery** bar (±`battery_max_kw`, green to the
+right while charging, red to the left while discharging) and **Added today** (kWh, cost, %). It
+takes the same options as the Simple card.
+
+```yaml
+type: custom:esphome-evse-bars-card
+prefix: evse_0
+```
+
 ## The Advanced card
 
 - **Header**: the charger's mode (Stopped / Manual / Normal / Fast), the vehicle state from the

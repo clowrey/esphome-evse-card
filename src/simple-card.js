@@ -20,7 +20,7 @@ const MODES = [
 ];
 
 // Outer ring colour: the highest stop at or below the value (HA "colorstop" style).
-const POWER_STOPS = [
+export const POWER_STOPS = [
   [0, "#2E7D32"],
   [3.6, "#F9A825"],
   [7.2, "#EF6C00"],
@@ -58,7 +58,7 @@ function arc(r, a, b) {
   return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${span > 180 ? 1 : 0} ${clockwise ? 1 : 0} ${x1.toFixed(2)} ${y1.toFixed(2)}`;
 }
 
-class EsphomeEvseSimpleCard extends EvseBase {
+export class EsphomeEvseSimpleCard extends EvseBase {
   static getStubConfig(hass) {
     const id = Object.keys(hass?.states ?? {}).find((e) => /^sensor\.(\w+)_cp_output_pwm_duty_cycle$/.test(e));
     return { prefix: id ? id.match(/^sensor\.(\w+)_cp_output_pwm_duty_cycle$/)[1] : "evse_0" };
