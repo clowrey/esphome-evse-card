@@ -10,7 +10,7 @@ import { C, hbar, cbar, carIcon, batteryIcon, gaugeIcon, tileStyles } from "./ti
 //     Limited by: what keeps the current from going higher, from sensor.<prefix>_limit (state
 //       "Limited by: Surplus energy", attributes label / reason / detail); without it, the status line;
 //     Stop / Normal / Fast as outlined pills;
-//     footer: "Added today" on the left, its kWh and cost on the right.
+//     footer: "Daily energy" on the left, its kWh and cost on the right.
 //   Options: prefix, title (default "Car charger"), show_vehicle, show_buttons, power_max_kw (10),
 //   show_battery (false; the house battery bar in
 //   this card; with several EVSEs use custom:esphome-evse-battery-card once instead), battery_max_kw.
@@ -105,7 +105,7 @@ class EsphomeEvseBarsCard extends EsphomeEvseSimpleCard {
             : ""}
 
           <div class="foot clickable" @click=${() => this.moreInfo("daily_energy")}>
-            <span class="label-left">Added today${pct !== undefined ? html`<span class="sub"> · ${fmt(this.hass, pct, 1)} % of the car</span>` : ""}</span>
+            <span class="label-left">Daily energy${pct !== undefined ? html`<span class="sub"> · ${fmt(this.hass, pct, 1)} % of the car</span>` : ""}</span>
             <span class="total">${fmt(this.hass, kwh, 2)} kWh${costText ? html`<span class="cost"> · ${costText}</span>` : ""}</span>
           </div>
         </div>
