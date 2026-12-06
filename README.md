@@ -36,13 +36,25 @@ status + buttons + horseshoe cards it replaces.
 
 ## The Bars card
 
-`custom:esphome-evse-bars-card` shows the Simple card's information as one compact tile with
-linear bars, drawn like the phone layout of the Kulike Home page: a dot + title header with the
+`custom:esphome-evse-bars-card` shows one EVSE as a compact tile, drawn like the phone layout of
+the Kulike Home page, with its text sizes (nothing under 13 px): a dot + title header with the
 charger's kW; a **Charger** row (vehicle state, a pill bar 0 to `power_max_kw` with moving chevrons
-while the car draws power); a **House battery** row (a centre-zero bar, ±`battery_max_kw`, red to the
-left while discharging, green to the right while charging); **Added today** (kWh, and cost and % when
-the EVSE has them); Stop / Normal / Fast; and the firmware's status line as the footer (green while
-charging, amber while paused). It takes the same options as the Simple card.
+while the car draws power); **Limited by** (what keeps the current from going higher, from
+`sensor.<prefix>_limit` when the EVSE has one: state "Limited by: Surplus energy", attributes `label`,
+`reason`, `detail`); **Added today** (cost and kWh); Stop / Normal / Fast; and the status line as
+the footer (green while charging, amber while paused). It takes the Simple card's options, plus
+`show_battery: true` to put the house-battery bar in this card too.
+
+`custom:esphome-evse-battery-card` is that house-battery bar on its own, for once above several EVSE
+cards: centre-zero, ±`battery_max_kw`, red to the left while discharging, green to the right while
+charging. It reads `sensor.<prefix>_ha_battery_power`, or `entity:` (kW, positive = charging);
+`soc_entity:` puts the SOC in the header; `title:` and `subtitle:` name it.
+
+```yaml
+type: custom:esphome-evse-battery-card
+prefix: evse_0
+soc_entity: sensor.house_battery_soc
+```
 
 ```yaml
 type: custom:esphome-evse-bars-card
