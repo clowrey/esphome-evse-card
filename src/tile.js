@@ -2,8 +2,9 @@ import { html, svg, css } from "lit";
 
 // Shared look of the tile cards (bars card, battery card), after the Kulike Home page's phone layout
 // (kulike-flow23-card, narrow, a 400-unit-wide drawing):
-//   - a framed tile (12 px corners, the secondary background at 55 %, a divider-coloured edge), rows
-//     split by faint rules, no header when the first row already names the thing;
+//   - one frame: the Home page draws several boxes inside one card, but each of these cards is a
+//     single box, so the card itself is the frame (no box inside a box); rows split by faint rules,
+//     no header when the first row already names the thing;
 //   - a row: a small coloured drawing (animated where something moves), the name (16, semi-bold) and
 //     a muted note (13) on one line, then one or two pill bars (14 high, the colour at 20 % behind)
 //     with the value at the right end (20 bold, coloured; unit 13 muted, after a space);
@@ -67,12 +68,7 @@ export function carIcon(state, color) {
 
 export const tileStyles = css`
   ha-card {
-    padding: 8px;
-  }
-  .box {
-    background: color-mix(in srgb, var(--secondary-background-color, #222) 55%, transparent);
-    border: 1px solid var(--divider-color, #444);
-    border-radius: 12px;
+    padding: 0;
     overflow: hidden;
   }
   .clickable {
