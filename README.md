@@ -36,12 +36,13 @@ status + buttons + horseshoe cards it replaces.
 
 ## The Bars card
 
-`custom:esphome-evse-bars-card` is the Simple card with linear bars in place of the horseshoe, so
-it is about half as tall and shows the same things: the status line, the vehicle chip, Stop /
-Normal / Fast (icon and label in one row), a **Charger** bar (0 to `power_max_kw`, the same green →
-amber → orange → red colours), a centre-zero **Net battery** bar (±`battery_max_kw`, green to the
-right while charging, red to the left while discharging) and **Added today** (kWh, cost, %). It
-takes the same options as the Simple card.
+`custom:esphome-evse-bars-card` shows the Simple card's information as one compact tile with
+linear bars, drawn like the phone layout of the Kulike Home page: a dot + title header with the
+charger's kW; a **Charger** row (vehicle state, a pill bar 0 to `power_max_kw` with moving chevrons
+while the car draws power); a **House battery** row (a centre-zero bar, ±`battery_max_kw`, red to the
+left while discharging, green to the right while charging); **Added today** (kWh, and cost and % when
+the EVSE has them); Stop / Normal / Fast; and the firmware's status line as the footer (green while
+charging, amber while paused). It takes the same options as the Simple card.
 
 ```yaml
 type: custom:esphome-evse-bars-card

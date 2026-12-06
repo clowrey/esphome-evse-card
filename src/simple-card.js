@@ -13,7 +13,7 @@ import { EvseBase, baseStyles, fmt } from "./base.js";
 // The glanceable card: status, the three mode buttons, and the horseshoe gauge (charger power
 // on the outer ring, house-battery power on the inner centre-zero ring, today's energy inside).
 
-const MODES = [
+export const MODES = [
   { key: "stop", mode: 0, label: "Stop", icon: "mdi:power", color: "#FF5252" },
   { key: "normal", mode: 2, label: "Normal", icon: "mdi:lightning-bolt", color: "#42D66A" },
   { key: "fast", mode: 3, label: "Fast", icon: "mdi:flash", color: "#FFB74D" },
@@ -28,7 +28,7 @@ export const POWER_STOPS = [
 ];
 
 // Vehicle chip from the control pilot, shown in every mode (the status line only names it outside Stop).
-const CP = {
+export const CP = {
   Idle: { text: "No vehicle", icon: "mdi:power-plug-off-outline", color: "var(--ev-muted)" },
   "EV Connected": { text: "Vehicle connected", icon: "mdi:ev-plug-type1", color: "var(--ev-info)" },
   "EV Charging": { text: "Charging", icon: "mdi:ev-plug-type1", color: "var(--ev-good)" },
