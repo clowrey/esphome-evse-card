@@ -48,8 +48,9 @@ class EsphomeEvseBarsCard extends EsphomeEvseSimpleCard {
     const bFrac = batt === undefined ? 0 : Math.max(-1, Math.min(1, batt / bMax));
     const bCol = (batt ?? 0) >= 0 ? C.green : C.red;
     const bWord = batt === undefined || Math.abs(batt) < 0.05 ? "idle" : batt > 0 ? "charging" : "discharging";
-    const today = [cost !== undefined ? `${fmt(this.hass, cost, 2)} ${costUnit}` : "", pct !== undefined ? `${fmt(this.hass, pct, 1)} % of the car` : ""]
-      .filter(Boolean).join(" · ");
+    const today = pct !== undefined ? `${fmt(this.hass, pct, 1)} % of the car` : "";
+    // "$1.26" for dollars, "1.26 EUR" for anything else
+    const costText = cost === undefined ? "" : costUnit === "$" ? `$${fmt(this.hass, cost, 2)}` : `${fmt(this.hass, cost, 2)} ${costUnit}`;
 
     return html`
       <ha-card>
@@ -88,7 +89,10 @@ class EsphomeEvseBarsCard extends EsphomeEvseSimpleCard {
 
           <div class="sec clickable today" @click=${() => this.moreInfo("daily_energy")}>
             <div class="name"><ha-icon icon="mdi:calendar-today" style="color:${C.ev}"></ha-icon><b>Added today</b>${today ? html`<span class="sub">${today}</span>` : ""}</div>
-            <span class="val num" style="color:${C.ev}">${fmt(this.hass, kwh, 2)}<span class="u">kWh</span></span>
+            <span class="vals">
+              ${costText ? html`<span class="val num cost">${costText}</span>` : ""}
+              <span class="val num" style="color:${C.ev}">${fmt(this.hass, kwh, 2)}<span class="u">kWh</span></span>
+            </span>
           </div>
 
           ${cfg.show_buttons
@@ -267,6 +271,16 @@ class EsphomeEvseBarsCard extends EsphomeEvseSimpleCard {
         align-items: center;
         justify-content: space-between;
         gap: 10px;
+      }
+      .today .vals {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex: none;
+      }
+      .today .cost {
+        min-width: 0;
+        color: var(--primary-text-color);
       }
       .today .name {
         margin: 0;
